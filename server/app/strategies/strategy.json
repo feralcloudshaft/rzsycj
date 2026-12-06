@@ -1,0 +1,83 @@
+{
+  "active_strategy": "nifty_9_15_ema",
+  "note": "Strategy parameters and registry. Initial balance is dynamically fetched from connected broker or configured in UI.",
+  "strategies": [
+    {
+      "id": "nifty_9_15_ema",
+      "name": "NIFTY 9/15 EMA",
+      "description": "Indian index trend-following algorithm buying CALLs on bullish 9/15 EMA cross and PUTs on bearish cross.",
+      "default_symbol": "NIFTY",
+      "default_timeframe": "5m",
+      "default_lot_size": 65,
+      "default_num_lots": 1,
+      "default_capital": 200000.0,
+      "slippage_pct": 0.0005,
+      "brokerage_per_order": 20.0,
+      "segment": "futures_options",
+      "parameters": {
+        "fast_period": 9,
+        "slow_period": 15,
+        "stop_loss_pct": 0.015,
+        "take_profit_pct": 0.03,
+        "max_trades_per_day": 3
+      }
+    },
+    {
+      "id": "sma_crossover",
+      "name": "SMA Fast/Slow Crossover",
+      "description": "Trend-following strategy that enters long when 9-period SMA crosses above 21-period SMA and exits on inverse cross.",
+      "default_symbol": "NIFTY",
+      "default_timeframe": "1d",
+      "default_lot_size": 25,
+      "default_num_lots": 2,
+      "default_capital": 500000.0,
+      "slippage_pct": 0.0005,
+      "brokerage_per_order": 20.0,
+      "segment": "equity_intraday",
+      "parameters": {
+        "fast_period": 9,
+        "slow_period": 21,
+        "stop_loss_pct": 0.02,
+        "take_profit_pct": 0.04
+      }
+    },
+    {
+      "id": "rsi_mean_reversion",
+      "name": "RSI Mean Reversion",
+      "description": "Counter-trend momentum strategy buying oversold dips below 30 and selling overbought spikes above 70.",
+      "default_symbol": "RELIANCE",
+      "default_timeframe": "1d",
+      "default_lot_size": 1,
+      "default_num_lots": 50,
+      "default_capital": 500000.0,
+      "slippage_pct": 0.0005,
+      "brokerage_per_order": 20.0,
+      "segment": "equity_intraday",
+      "parameters": {
+        "period": 14,
+        "oversold": 30,
+        "overbought": 70,
+        "stop_loss_pct": 0.02,
+        "take_profit_pct": 0.03
+      }
+    },
+    {
+      "id": "channel_breakout",
+      "name": "Donchian Channel Breakout",
+      "description": "Breakout strategy buying new 20-period highs and exiting on 20-period lows.",
+      "default_symbol": "BANKNIFTY",
+      "default_timeframe": "1d",
+      "default_lot_size": 15,
+      "default_num_lots": 2,
+      "default_capital": 500000.0,
+      "slippage_pct": 0.0005,
+      "brokerage_per_order": 20.0,
+      "segment": "equity_intraday",
+      "parameters": {
+        "lookback_period": 20,
+        "stop_loss_pct": 0.015,
+        "take_profit_pct": 0.04
+      }
+    }
+  ]
+}
